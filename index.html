@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="bn">  
+<head>  
+  <meta charset="UTF-8">  
+  <title>RoyTopUp: Free Fire Diamond Top Up Bangladesh | bKash Payment | UID Top Up</title>  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">    <!-- SEO Meta Tags -->    <meta name="description" content="RoyTopUp - বাংলাদেশের বিশ্বস্ত Free Fire Diamond Top Up ওয়েবসাইট। এখানে সহজে bKash দিয়ে ডায়মন্ড কিনুন। নিরাপদ, দ্রুত ও সাশ্রয়ী মূল্যে ডায়মন্ড পাওয়া যাবে।">  
+  <meta name="keywords" content="Free Fire Diamond Top Up, Free Fire BD Top Up, RoyTopUp, Diamond Buy Bangladesh, bKash Free Fire Topup, Garena Free Fire Diamond, ফ্রি ফায়ার টপআপ, বাংলাদেশ ডায়মন্ড টপআপ, bkash দিয়ে ডায়মন্ড কিনুন, Uid Top Up, Website, ইউআইডি টপ আপ, roy">  
+  <meta name="author" content="Tahmid">  
+  <meta property="og:title" content="RoyTopUp - Free Fire Diamond Top Up Bangladesh">  
+  <meta property="og:description" content="বাংলাদেশে নিরাপদে bKash দিয়ে Free Fire Diamond কিনুন। RoyTopUp দিচ্ছে দ্রুত ডেলিভারি ও কম দামে টপআপ।">  
+  <meta property="og:image" content="logo.png">  
+  <meta property="og:url" content="https://tahmid1dev.github.io/bilaitopup/">    <!-- Google Fonts -->    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">    <!-- Firebase (compat) -->    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>    <style>  
+    /* ---------- Base ---------- */  
+    :root {  
+      --bg: #1f1c2c;  
+      --panel: #2c2c54;  
+      --accent: #ffda79;  
+      --green: #2ed573;  
+    }  
+  
+    * { box-sizing: border-box; }  
+    body {  
+      font-family: 'Poppins', sans-serif;  
+      margin: 0;  
+      background: var(--bg);  
+      color: #fff;  
+      -webkit-font-smoothing:antialiased;  
+      -moz-osx-font-smoothing:grayscale;  
+    }  
+  
+    header {  
+      display: flex;  
+      justify-content: space-between;  
+      align-items: center;  
+      padding: 12px 18px;  
+      background: rgba(0,0,0,0.6);  
+      position: relative;  
+    }  
+  
+    .nav-left {  
+      display:flex;  
+      align-items:center;  
+    }  
+  
+    header .logo {  
+      height: 40px;  
+      width: auto;  
+      display:block;  
+    }  
+  
+    header .brand {  
+      font-weight: 600;  
+      margin-left: 10px;  
+      font-size: 20px;  
+    }  
+  
+    .menu-btn {  
+      background: none;  
+      border: none;  
+      font-size: 26px;  
+      color: #fff;  
+      cursor: pointer;  
+      transition: transform 0.25s ease;  
+      line-height: 1;  
+      padding: 6px;  
+    }  
+  
+    .menu-btn[aria-expanded="true"] { transform: rotate(90deg); }  
+  
+    .menu-box {  
+      display: none;  
+      position: absolute;  
+      top: 60px;  
+      right: 20px;  
+      background: var(--panel);  
+      border-radius: 10px;  
+      padding: 6px;  
+      box-shadow: 0 5px 15px rgba(0,0,0,0.4);  
+      z-index: 999;  
+      transform: scale(0);  
+      transform-origin: top right;  
+      transition: transform 0.18s ease, opacity 0.18s ease;  
+      opacity: 0;  
+      min-width: 200px;  
+    }  
+  
+    .menu-box.show {  
+      display: block;  
+      transform: scale(1);  
+      opacity: 1;  
+    }  
+  
+    .menu-box a, .menu-box button {  
+      display: block;  
+      width: 100%;  
+      padding: 10px 12px;  
+      text-align: left;  
+      border: none;  
+      background: none;  
+      color: #fff;  
+      font-weight: 600;  
+      text-decoration: none;  
+      cursor: pointer;  
+      border-bottom: 1px solid rgba(255,255,255,0.06);  
+      transition: background 0.12s ease;  
+      font-size: 14px;  
+    }  
+  
+    .menu-box a:last-child, .menu-box button:last-child { border-bottom: none; }  
+  
+    .menu-box a:hover, .menu-box button:hover { background: rgba(255,255,255,0.04); }  
+  
+    .menu-box button.logout-btn {  
+      color: #ff6b6b;  
+      font-weight: 700;  
+    }  
+  
+    main {  
+      max-width: 980px;  
+      margin: 20px auto;  
+      padding: 0 15px;  
+    }  
+  
+    /* ---------- Packages ---------- */  
+    .packages-grid {  
+      display: grid;  
+      grid-template-columns: repeat(auto-fill,minmax(150px,1fr));  
+      gap: 15px;  
+      margin-top: 20px;  
+    }  
+  
+    .package-card {  
+      background: rgba(255,255,255,0.04);  
+      padding: 14px;  
+      border-radius: 10px;  
+      text-align: center;  
+      cursor: pointer;  
+      transition: transform 0.18s ease, box-shadow 0.18s ease;  
+      box-shadow: 0 4px 10px rgba(0,0,0,0.35);  
+      user-select:none;  
+    }  
+  
+    .package-card:hover { transform: translateY(-6px); box-shadow: 0 10px 22px rgba(0,0,0,0.5); }  
+    .package-card.selected {  
+      border: 2px solid var(--accent);  
+      background: rgba(255,218,121,0.06);  
+    }  
+  
+    .package-card h3 { margin: 0 0 8px; font-size: 15px; }  
+    .package-card p { margin: 0; font-size: 14px; opacity: 0.95; }  
+  
+    /* ---------- Payment ---------- */  
+    .payment-section { margin-top: 34px; }  
+    .instructions p { margin: 6px 0; font-size: 14px; line-height:1.4; color: rgba(255,255,255,0.92); }  
+    .selected-price { margin-bottom: 12px; font-weight: 600; font-size: 16px; }  
+  
+    .verify-box { display:flex; flex-direction:column; gap:10px; margin-top: 10px; }  
+  
+    input, button {  
+      padding: 10px;  
+      border-radius: 8px;  
+      border: none;  
+      font-size: 14px;  
+      outline: none;  
+    }  
+  
+    input {  
+      width:100%;  
+      background: rgba(255,255,255,0.04);  
+      color: #fff;  
+    }  
+  
+    input::placeholder { color: rgba(255,255,255,0.55); }  
+  
+    button.verify-btn {  
+      background: var(--green);  
+      color: #000;  
+      font-weight: 600;  
+      cursor: pointer;  
+      transition: background 0.18s ease;  
+    }  
+  
+    button.verify-btn:hover { filter:brightness(0.95); }  
+  
+    footer {  
+      text-align: center;  
+      padding: 15px;  
+      background: rgba(0,0,0,0.6);  
+      margin-top: 30px;  
+      font-size: 14px;  
+    }  
+  
+    /* ---------- Loader ---------- */  
+    #loader { display:none; position:fixed; top:50%; left:50%; transform:translate(-50%,-50%); z-index:10000; }  
+    .spinner { border:6px solid rgba(255,255,255,0.12); border-top:6px solid var(--green); border-radius:50%; width:50px; height:50px; animation:spin 1s linear infinite; }  
+    @keyframes spin { 0%{ transform:rotate(0deg);} 100%{ transform:rotate(360deg);} }  
+  
+    /* responsive tweaks */  
+    @media (max-width:520px) {  
+      .menu-box { right: 10px; left: 10px; top: 56px; transform-origin: top center; }  
+      .packages-grid { grid-template-columns: repeat(auto-fill,minmax(140px,1fr)); }  
+    }  
+  </style>  </head>  <body>  
+  <div id="loader"><div class="spinner"></div></div>    <header class="header">  
+    <div class="nav-left">  
+      <img src="logo.png" alt="RoyTopUp Logo" class="logo" onerror="this.style.display='none'">  
+      <span class="brand">RoyTopUp</span>  
+    </div>  <!-- accessible menu button -->  
+<button class="menu-btn" id="menuBtn" aria-haspopup="true" aria-expanded="false" aria-controls="menuBox">☰</button>  
+
+<nav class="menu-box" id="menuBox" role="menu" aria-hidden="true">  
+  <a href="account.html" role="menuitem">আমার একাউন্ট</a>  
+  <a href="faq.html" role="menuitem">FAQ</a>  
+  <a href="privacy.html" role="menuitem">Privacy Policy</a>  
+  <a href="terms.html" role="menuitem">Terms & Conditions</a>  
+  <a href="https://wa.me/01731104441" target="_blank" rel="noopener" role="menuitem">💬 Support</a>  
+  <button onclick="logout()" class="logout-btn" role="menuitem">🚪 Logout</button>  
+</nav>
+
+  </header>    <main class="container">  
+    <!-- Packages -->  
+    <section class="packages-section">  
+      <h1>💎 Free Fire Diamond Packages</h1>  
+      <div id="packages" class="packages-grid" aria-live="polite"></div>  
+    </section>  <!-- Payment -->  
+<section class="payment-section">  
+  <h2>📲 Payment Instructions</h2>  
+  <div class="instructions">  
+    <p>*247# ডায়াল করে আপনার bKash মোবাইল মেনুতে যান অথবা bKash অ্যাপে যান।</p>  
+    <p>"Send Money" -এ ক্লিক করুন।</p>  
+    <p>প্রাপক নম্বর: <strong id="bkashNumber">01712627336</strong></p>  
+    <p>টাকার পরিমাণঃ (আপনার প্যাকেজ অনুযায়ী টাকার পরিমাণ)</p>  
+    <p>নিশ্চিত করতে আপনার পিন লিখুন।</p>  
+    <p>সবকিছু ঠিক থাকলে bKash থেকে একটি কনফার্মেশন বার্তা পাবেন।</p>  
+    <p>এখন নিচের বক্সে Free Fire UID, Mobile Number এবং Transaction ID দিন।</p>  
+    <p>এখন VERIFY & ORDER বাটনে ক্লিক করে অর্ডার সাবমিট করুন, কিছুক্ষণের মধ্যেই আপনার অর্ডার কমপ্লিট হয়ে যাবে।</p>  
+  </div>  
+
+  <div class="selected-price" id="selectedPrice">Select a package</div>  
+
+  <div class="verify-box">  
+    <input type="text" id="ffUid" inputmode="numeric" pattern="\d*" placeholder="Free Fire UID (শুধুমাত্র সংখ্যা)" aria-label="Free Fire UID">  
+    <input type="text" id="mobileNumber" inputmode="tel" pattern="\d*" placeholder="Mobile Number (শুধুমাত্র সংখ্যা)" aria-label="Mobile Number">  
+    <input type="text" id="transactionId" placeholder="Transaction ID লিখুন" aria-label="Transaction ID">  
+    <button id="verifyBtn" class="verify-btn">✅ VERIFY & ORDER</button>  
+  </div>  
+</section>
+
+  </main>
+    <footer>  
+    <p>© 2025 RoyTopUp | All Rights Reserved | Developed and Owned by <strong>Tahmid</strong></p>  
+  </footer>
+    
+   </body>
+  </html>
